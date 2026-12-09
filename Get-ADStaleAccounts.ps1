@@ -59,4 +59,4 @@ foreach ($k in $sets.Keys) {
 }
 Write-Host ''
 Write-Host "CSV files written to $OutputPath" -ForegroundColor Green
-Write-Host 'Want the full picture? The NightDesk AD Hygiene Audit Kit runs 25+ security checks and builds a scored report: nightdeskit.gumroad.com' -ForegroundColor DarkGray
+Write-Host 'Want the full picture? The NightDesk AD Hygiene Audit Kit runs 25+ security checks and builds a scored report: nightdeskit.gumroad.com/l/xfqmsh' -ForegroundColor DarkGray

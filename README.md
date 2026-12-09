@@ -44,7 +44,7 @@ The **NightDesk AD Hygiene Audit Kit** goes further:
 - A safe cleanup script: disables and quarantines stale accounts with live re-checks, -WhatIf and a one-command undo
 - MSP Edition: white-label the report with your company name and logo, use across all clients
 
-Get it at **[nightdeskit.gumroad.com](https://nightdeskit.gumroad.com)**.
+Get it at **[nightdeskit.gumroad.com/l/xfqmsh](https://nightdeskit.gumroad.com/l/xfqmsh)**.
 
 ## License
 
