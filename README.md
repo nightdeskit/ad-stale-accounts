@@ -6,6 +6,7 @@ A single read-only PowerShell script that lists the accounts your Active Directo
 - Enabled users that **never logged on**
 - Enabled users whose **password never expires**
 - Enabled **computers** with no logon in 90+ days (domain controllers excluded)
+- **Service accounts** (users with a servicePrincipalName), in their own list so they don't flood the stale lists
 
 It changes nothing, needs no install, and writes one CSV per list.
 
@@ -16,7 +17,15 @@ It changes nothing, needs no install, and writes one CSV per list.
 .\Get-ADStaleAccounts.ps1                 # 90 days
 .\Get-ADStaleAccounts.ps1 -StaleDays 60   # tighter
 .\Get-ADStaleAccounts.ps1 -Server dc01.contoso.local -OutputPath C:\Reports
+
+# Skip whole OUs (and everything under them)
+.\Get-ADStaleAccounts.ps1 -ExcludeOU 'OU=Service Accounts,DC=contoso,DC=local','OU=Vendors,DC=contoso,DC=local'
+
+# Treat SPN service accounts like normal users again
+.\Get-ADStaleAccounts.ps1 -IncludeServiceAccounts
 ```
+
+Service accounts that only authenticate non-interactively often have no `LastLogonDate`, so by default any enabled user with a servicePrincipalName is kept out of the stale and never-logged-on lists and reported in `Service-Accounts-With-SPN.csv` instead. Service accounts without an SPN can be skipped with `-ExcludeOU`.
 
 Example output:
 
@@ -26,6 +35,7 @@ AD stale account check (read-only)
       6  Never-Logged-On-Users
      31  Password-Never-Expires
      17  Stale-Computers-90-days
+     12  Service-Accounts-With-SPN
 ```
 
 Install RSAT if needed:
